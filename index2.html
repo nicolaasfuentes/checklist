@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papeles, obligaciones y trámites legales antes de volver</title>
+<style>
+  :root {
+    --mesa: #d9d2c3;
+    --papel: #fbf9f2;
+    --linea: #b9d3e6;
+    --margen: #e58b8b;
+    --tinta: #23313f;
+    --tinta-suave: #6b7885;
+    --marca: #2f7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --mesa: #2a2723;
+      --papel: #34322d;
+      --linea: #4a5663;
+      --margen: #b25f5f;
+      --tinta: #efeadf;
+      --tinta-suave: #a9a398;
+      --marca: #7fd1a0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--mesa);
+    color: var(--tinta);
+    font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .hoja {
+    width: 100%;
+    max-width: 560px;
+    background:
+      linear-gradient(90deg, transparent 52px, var(--margen) 52px, var(--margen) 54px, transparent 54px),
+      repeating-linear-gradient(to bottom, var(--papel) 0, var(--papel) 39px, var(--linea) 39px, var(--linea) 40px);
+    padding: 28px 24px 24px 72px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    transform: rotate(-.6deg);
+    align-self: flex-start;
+  }
+  h1 {
+    font-size: 1.7rem;
+    line-height: 40px;
+    font-weight: 700;
+    margin: 0 0 40px;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { min-height: 40px; }
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 1.3rem;
+    line-height: 40px;
+    cursor: pointer;
+  }
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 8px 0 0;
+    border: 2px solid var(--tinta);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    left: 2px;
+    top: -9px;
+    font-size: 30px;
+    color: var(--marca);
+    font-weight: 700;
+  }
+  input[type="checkbox"]:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+  input:checked + span {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: var(--tinta-suave);
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 1.05rem;
+    line-height: 26px;
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
+  @media (max-width: 420px) {
+    .hoja { padding-left: 60px; background-position: -8px 0, 0 0; }
+    h1 { font-size: 1.4rem; line-height: 36px; }
+  }
+</style>
+</head>
+<body>
+  <main class="hoja">
+    <h1>Papeles, obligaciones y trámites legales antes de volver</h1>
+
+    <ul>
+      <li>
+        <label>
+          <input type="checkbox" data-id="nacimiento">
+          <span>1. Certificado de nacimiento apostillado</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" data-id="cuidado">
+          <span>2. Documento de cuidado personal apostillado</span>
+        </label>
+      </li>
+    </ul>
+
+    <footer>
+      Estos documentos entregarán la filiación, la tutela y la nacionalidad del niño una vez arriben al país.
+    </footer>
+  </main>
+
+<script>
+  // Guarda las casillas marcadas en el navegador (si el almacenamiento está disponible)
+  var KEY = "lista-tramites-legales";
+  var boxes = document.querySelectorAll('input[type="checkbox"]');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  boxes.forEach(function (box) {
+    box.checked = !!saved[box.dataset.id];
+    box.addEventListener("change", function () {
+      saved[box.dataset.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
